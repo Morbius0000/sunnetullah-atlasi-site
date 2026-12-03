@@ -13,7 +13,8 @@ function fake(kind){
  ios:['App Store','CouchSubs','İndir','Yerel Ağ iznini ver'],
  phone:['Google Play','CouchSubs: Türkçe Yama','Yükle','Aynı Wi-Fi ağına bağlan'],
  code:['PS5 • Cihazı Eşleştir','8 haneli kod','•••• ••••','CouchSubs’a gir'],
- position:['Çıkış Ekranları','TV’de altyazının yeri','Örtsün | Üstünde | Altında','Sabit']
+ position:['Çıkış Ekranları','TV’de altyazının yeri','Örtsün | Üstünde | Altında','Sabit'],
+ unknown:['Televizyonun Hakkında bölümü','Marka ve model bilgisi','İşletim sistemi','Doğru platformu seç']
  }[kind]||['CouchSubs','Kurulum','Eşleştir','Çeviriyi Başlat'];
  return '<div class="illustration"><div class="mock-device"><div class="mock-head">'+(kind==='samsung'?'SAMSUNG TIZEN':kind==='lg'?'LG webOS':kind==='android'?'ANDROID / GOOGLE TV':kind==='ios'?'iPHONE':kind==='phone'?'ANDROID TELEFON':kind==='code'||kind==='psn'||kind==='remote'?'PLAYSTATION 5':'COUCHSUBS')+'</div><div class="mock-menu">'+rows.map((x,i)=>'<div class="mock-row '+(i===2?'selected':'')+'">'+x+'</div>').join('')+'</div></div><div class="mock-tv-foot"></div></div>';
 }
@@ -47,7 +48,7 @@ function tv(){
  'android':['Android / Google TV geliştirici seçenekleri','android','Yapı numarası ×7','Ayarlar → Hakkında → Yapı numarasına 7 kez bas. USB veya Kablosuz hata ayıklamaya izin ver. Telefonda Android TV → Kur ve aç.','ANDROID']
  };
  const cfg=list[k];
- $('tv-gallery').innerHTML=cfg?figure(...cfg):figure('Önce platformu doğrula','android','TV işletim sistemini seç','TV markasının yanında işletim sistemini seçmeden modeline özel kurulum varsaymayalım. Google Play olmayan bir cihaza Android TV adımlarını uygulama.','UYUMLULUK');
+ $('tv-gallery').innerHTML=cfg?figure(...cfg):figure('Önce platformu doğrula','unknown','TV işletim sistemini seç','TV markasının yanında işletim sistemini seçmeden modeline özel kurulum varsaymayalım. Google Play olmayan bir cihaza Android TV adımlarını uygulama.','UYUMLULUK');
 }
 function game(){
  $('visual-guide').innerHTML=
