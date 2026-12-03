@@ -113,3 +113,19 @@ a.ext{color:#12688b;border-color:#b4d1dd}
 #tv-steps .steps li{font-size:14px}
 }
 @media print{.navrow{display:none}.hero{border:0}.visual-jump,.card,.surface{box-shadow:none}.visual-body .figure-copy{color:black}}
+
+/* Keep illustrated PS5 cards readable at all widths. */
+#psn-visual .visual-jump{box-shadow:0 9px 22px #274e6812;margin:16px 0}
+#psn-visual .visual-body{display:flex;flex-direction:column;padding:15px}
+#psn-visual .figure-media{width:100%;height:210px;flex:auto;display:grid;place-items:center}
+#psn-visual .figure-copy{padding-top:8px}
+#psn-visual .figure-copy h3{font-size:18px}
+#psn-visual .mock-device{width:min(100%,330px)}
+#psn-visual .mock-menu{padding:7px}
+#psn-visual .mock-row{font-size:12px;padding:7px}
+#psn-visual .illustration{padding:10px}
+#psn-visual .visual-caption{font-size:11px}
+#tv-gallery .figure-media:has(img){padding:8px;min-height:230px;background:#eef5ff}
+#tv-gallery .figure-media img{width:min(100%,560px);max-height:360px;object-fit:contain}
+@media(max-width:920px){#psn-visual>.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){#psn-visual>.grid3{grid-template-columns:1fr}.hero{padding:30px 18px 17px}}
