@@ -3,6 +3,7 @@
 'use strict';
 const $=s=>document.getElementById(s);
 function fake(kind){
+ if(kind==='samsung_photo')return '<div class="illustration"><img loading="lazy" src="./assets/samsung-developer.webp" alt="Samsung QN90D üzerinde açılmış gerçek geliştirici modu ekranı" style="max-width:100%;width:100%;height:auto;border-radius:11px"></div>';
  const rows={
  psn:['Kullanıcı Değiştir','Kullanıcı Ekle','Başlayın','Hesap Oluştur'],
  remote:['Ayarlar','Sistem','Uzaktan Oynatma','Cihazı Eşleştir'],
@@ -17,7 +18,7 @@ function fake(kind){
  return '<div class="illustration"><div class="mock-device"><div class="mock-head">'+(kind==='samsung'?'SAMSUNG TIZEN':kind==='lg'?'LG webOS':kind==='android'?'ANDROID / GOOGLE TV':kind==='ios'?'iPHONE':kind==='phone'?'ANDROID TELEFON':kind==='code'||kind==='psn'||kind==='remote'?'PLAYSTATION 5':'COUCHSUBS')+'</div><div class="mock-menu">'+rows.map((x,i)=>'<div class="mock-row '+(i===2?'selected':'')+'">'+x+'</div>').join('')+'</div></div><div class="mock-tv-foot"></div></div>';
 }
 function figure(head,kind,title,desc,num){
- return '<article class="visual-jump"><div class="visual-head"><strong>'+head+'</strong><span>'+num+'</span></div><div class="visual-body"><div class="figure-media">'+fake(kind)+'</div><div class="figure-copy"><span class="figure-label">Görsel anlatım</span><h3>'+title+'</h3><p>'+desc+'</p></div></div><div class="visual-caption">Ekran öğelerini anlatan temsili çizim; gerçek menü görünümü modele göre değişebilir.</div></article>';
+ return '<article class="visual-jump"><div class="visual-head"><strong>'+head+'</strong><span>'+num+'</span></div><div class="visual-body"><div class="figure-media">'+fake(kind)+'</div><div class="figure-copy"><span class="figure-label">Görsel anlatım</span><h3>'+title+'</h3><p>'+desc+'</p></div></div><div class="visual-caption">'+(kind==='samsung_photo'?'Bu görüntü önceki resimli rehberde kullanılmış gerçek Samsung TV fotoğrafıdır.':'Ekran öğelerini anlatan temsili çizim; gerçek menü görünümü modele göre değişebilir.')+'</div></article>';
 }
 function sections(){
  let s=$('psn'),a=s?.querySelector('.grid2');if(s&&a&&!$('psn-visual'))a.insertAdjacentHTML('afterend','<div id="psn-visual"></div>');
@@ -39,7 +40,7 @@ function psn(){
 function tv(){
  const k=$('os')?.value;
  const list={
- 'samsung-new':['Samsung Tizen geliştirici modu','samsung','12345 ile aç','Samsung Uygulamalar ekranında 12345 yaz; Developer Mode → ON yap. Host PC IP’ye <strong>telefonun o anda gösterilen IP adresini</strong> gir. Yeniden başlat; telefondan Samsung → Kur ve aç.','SAMSUNG'],
+ 'samsung-new':['Samsung Tizen geliştirici modu','samsung_photo','12345 ile aç','Samsung Uygulamalar ekranında 12345 yaz; Developer Mode → ON yap. Host PC IP’ye <strong>telefonun o anda gösterilen IP adresini</strong> gir. Yeniden başlat; telefondan Samsung → Kur ve aç.','SAMSUNG'],
  'samsung-old':['Samsung Tizen eski modeller','samsung','Deneysel kurulum','2016–2018 modellerinin otomatik kurulumunda uyumluluk garanti değil. Samsung geliştirme yöntemini dene ve resmi yönergeyi izle.','DENEYSEL'],
  'lg-new':['LG webOS geliştirici modu','lg','Key Server gerekli','TV’ye Developer Mode uygulamasını kur. Dev Mode Status: ON → yeniden başlat → Key Server: ON. Parolayı telefondaki LG kurulumuna gir.','LG'],
  'lg-old':['LG webOS eski sürümler','lg','Manuel kurulum gerekebilir','webOS 1–3 modellerinde otomatik yükleme doğrulanmış değil; resmi geliştirme yönergelerine bak.','DENEYSEL'],
